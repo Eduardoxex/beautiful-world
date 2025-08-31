@@ -11,6 +11,10 @@ const routes: Routes = [
     redirectTo: 'home',
     pathMatch: 'full'
   },
+  {
+    path: 'see-more',
+    loadChildren: () => import('./see-more/see-more.module').then( m => m.SeeMorePageModule)
+  },
 ];
 
 @NgModule({

@@ -1,0 +1,44 @@
+<ion-content>
+  <ion-button (click)="back()">
+    <ion-label >Back</ion-label>
+  </ion-button>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title class="topic">
+        <h1>
+          <strong>{{fullname}}</strong>
+        </h1>
+      </ion-card-title>
+    </ion-card-header>
+    <img src="{{flag}}" alt="country flag" class="flags">
+    <ion-card-content>
+    <p class="details"><strong>Full name:</strong> {{fistNative.official}}</p>
+    <p class="details"><strong>Capital:</strong> {{capital}}</p>
+    <p class="details"><strong>Region:</strong> {{region}}</p>
+    <p class="details"><strong>Regular Name:  </strong>{{fullname}}</p>
+    
+</ion-card-content>
+<ion-button (click)="isvvisibel = isvvisibel? false: true;">
+Enter your plans for this country!
+</ion-button>
+<ion-card-content class="popa" *ngIf="isvvisibel">
+  <ion-input [(ngModel)]="textboxt" class="textbox" type="text" placeholder="Please enter things to do">
+
+  </ion-input>
+  <ion-label>Please tell us what you want to do there!</ion-label>
+  <ion-datetime displayFormat="D MM YY H:mm" [(ngModel)]="datee" class="textbox">
+
+  </ion-datetime>
+  <ion-label>When do you plan to go?</ion-label>
+<ion-item>
+  <ion-label>How much do you want to go there?</ion-label>
+  <ion-select [(ngModel)]="exitet">
+    <ion-select-option *ngFor="let exitee of exite" [value]="exitee">
+      {{ exitee }}
+    </ion-select-option>
+  </ion-select>
+</ion-item>
+<ion-button (click)="yoyoyoyo()">Save</ion-button>
+</ion-card-content>
+  </ion-card>
+</ion-content>

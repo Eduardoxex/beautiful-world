@@ -1,20 +1,120 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
+<ion-content>
+  <ion-header>
     <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
+      <ion-title style="text-align: center;">
+        Welcome to Coutries navigation, the app to know wich is the next 
+        country you will visit in your next trip!
+      </ion-title>
     </ion-toolbar>
   </ion-header>
-
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div class="jaja">
+  <ion-button (click)="cargarcountries()">
+    <ion-icon name="eye"></ion-icon>
+    <ion-label>{{buttontext}}</ion-label>
+  </ion-button>
+  
+    <ion-button (click)="showtodo()">
+    <ion-icon name="eye"></ion-icon>
+    <ion-label>
+      What you got on your to do list?
+    </ion-label>
+  </ion-button>
   </div>
+  <ion-card *ngIf="visibell" class="firts">
+<ion-card-content *ngFor="let items of todo " >
+  <img src="{{items.countryflag}}" alt="country flag" class="flags">
+<h2 class="details">{{items.coutryname}}</h2>
+  <p class="details">{{items.textinfo}}</p>
+  <p class="details">{{items.dateinfo | date:'short' }}</p>
+  <p class="details">{{items.ganasinfo}}</p>
+  <ion-button> Done with all of this</ion-button>
+</ion-card-content>
+  </ion-card>
+  <ion-card *ngIf="visibelll" class="firts">
+    <ion-card-header>
+      <ion-card-title class="topic" >
+        <h1>
+          <strong>Take a look at the countries we got for you</strong>
+        </h1>
+      </ion-card-title>
+    </ion-card-header>
+  </ion-card>
+
+  <ng-container *ngIf="visibelll">
+  <ion-card *ngFor=" let countri of countries; let i = index"   class="country-card" (click)="countryDetailsNewPage(i)">
+    <ion-card-header >
+      <ion-card-title class="topic">
+        <h1>
+          <strong>{{countri.name.common}}</strong>
+        </h1>
+      </ion-card-title>
+    </ion-card-header>
+     <img src="{{countri.flags.png}}" alt="country flag" class="flags">
+     
+
+  </ion-card>
+  </ng-container>
+
+  <ion-card class="firts" *ngIf="visibel">
+    <div class="topic"><h1>
+    <strong>  What we got for you?</strong>
+    </h1></div>
+    <p>
+     We got a list of more than 100 countries, with the most important
+     information you will need to know before visiting them, like the capital,
+     population, languages, currency, and more!     
+    </p>
+    <p>
+      You can also search for a specific country, and see all the information
+      we have for you!
+    </p>
+
+    <details>
+      <summary>Click here to see more</summary>
+      <p>To see more about the countries you can tap them once it will
+        give you more information about them, like the capital, is you want
+        to look for a specific country you can use the search bar
+        at the top right corner, and if you want to go back to the list
+        you can tap the back button at the top left corner.
+      </p>
+    </details>
+  </ion-card>
+
+
+  <ion-card *ngIf="visibel">
+    <div class="topic"><h1>
+      <strong> Short & Informative</strong>
+    </h1></div>
+    <p>
+      Our Countries page gives you quick access to the most important facts 
+      about every nation in the world. From capitals and populations to 
+      languages, currencies, and key travel tips, each country profile 
+      is designed to help you learn or prepare for your next trip in seconds.
+    </p></ion-card>
+  <ion-card *ngIf="visibel">
+    <div class="topic"><h1>
+      <strong>Friendly & Travel-Oriented</strong>
+    </h1></div>
+    <p>
+      Planning to explore the world? The Countries page is
+       your guide! Each country profile shows you the capital, 
+       currency, official languages, and population, plus handy
+        travel info like time zones, calling codes, and best times to 
+        visit. It’s the perfect way to get to know a place before you go.
+    </p></ion-card>
+    <ion-card *ngIf="visibel">
+      <div class="topic" ><h1>
+        <strong> Detailed & Educational</strong>
+      </h1></div>
+      <p>
+        The Countries page is a complete resource for students, travelers, 
+        and curious minds. Every country profile includes essential details 
+        such as geography, climate, government, economy, and culture. You’ll
+         find population data, spoken languages, currency information, 
+        and practical travel notes—all in one easy-to-read format.
+      </p>
+    </ion-card>
+
+ 
 </ion-content>
+
